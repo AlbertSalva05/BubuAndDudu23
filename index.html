@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Month 23 · A snow globe for Lala</title>
+<meta name="description" content="Monthsary No. 23: shake the snow globe, spin 23 reasons, open the gift. Para kay Lala, from Bubu.">
+<meta name="theme-color" content="#151a2b">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;overflow-x:hidden;background:oklch(0.17 0.03 265);-webkit-font-smoothing:antialiased}
+a{color:oklch(0.82 0.09 250)}a:hover{color:oklch(0.82 0.1 18)}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid oklch(0.82 0.09 250);outline-offset:4px}
+</style>
+</helmet>
+<main ref="{{ rootRef }}" style="min-height:100vh;background:oklch(0.17 0.03 265);color:oklch(0.96 0.01 265);font-family:'Bricolage Grotesque',system-ui,sans-serif;padding:clamp(24px,6vw,72px) clamp(16px,5vw,64px);box-sizing:border-box;overflow-x:hidden">
+  <div style="max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(96px,13vw,170px)">
+
+    <section aria-label="Snow globe" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:clamp(40px,6vw,72px);align-items:center">
+      <div data-reveal-group style="display:flex;flex-direction:column;gap:24px;max-width:34rem">
+        <h1 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(48px,8vw,92px);line-height:1;letter-spacing:-0.02em;text-wrap:balance">Month 23. <em style="color:oklch(0.82 0.1 18)">Shake mo, Lala.</em></h1>
+        <p style="margin:0;font-size:clamp(17px,2vw,20px);line-height:1.55;color:oklch(0.88 0.02 265);text-wrap:pretty">Ber months na, kaya snow globe muna tayo. Every shake, may sasabihin si Bubu. Drag it side to side, tap it, or shake your phone.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <button onClick="{{ shake }}" style="min-height:48px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(180deg,oklch(0.74 0.15 18),oklch(0.6 0.17 18));box-shadow:inset 0 1px 0 oklch(1 0 0 / .35),inset 0 -3px 0 oklch(0 0 0 / .28),0 8px 16px -6px oklch(0 0 0 / .7);text-shadow:0 1px 0 oklch(0 0 0 / .25);color:oklch(0.99 0 0);font:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer">Shake the globe</button>
+          <a href="#reasons" style="min-height:48px;padding:0 20px;box-sizing:border-box;border-radius:999px;border:1px solid oklch(0.4 0.03 265);color:oklch(0.92 0.01 265);font-size:16px;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none;transition:border-color .2s" style-hover="border-color:oklch(0.7 0.03 265)">23 reasons, below</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:oklch(0.78 0.03 265)"><span style="display:flex;gap:4px;flex:none"><span style="width:8px;height:8px;border-radius:50%;background:oklch(0.72 0.12 250)"></span><span style="width:8px;height:8px;border-radius:50%;background:oklch(0.68 0.16 18)"></span></span>Monthsary No. 23 · November 29, 2026</div>
+      </div>
+
+      <div ref="{{ gwrapRef }}" data-reveal style="position:relative;width:100%;max-width:420px;margin:0 auto;padding-top:12px">
+        <sc-for list="{{ orbiters }}" as="o" hint-placeholder-count="6">
+          <button data-orb onClick="{{ o.onTap }}" aria-label="{{ o.cap }}" style="position:absolute;left:50%;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;padding:4px;border:0;border-radius:50%;background:oklch(1 0 0);box-shadow:0 3px 0 oklch(0.82 0.015 80),0 12px 18px -8px oklch(0 0 0 / .7);cursor:pointer;z-index:1;will-change:transform">
+            <span style="display:block;width:100%;height:100%;border-radius:50%;background-image:url('{{ o.src }}');background-size:{{ o.size }};background-position:{{ o.pos }};background-repeat:no-repeat"></span>
+          </button>
+        </sc-for>
+        <div ref="{{ globeRef }}" style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center">
+          <div ref="{{ domeRef }}" role="button" tabIndex="0" aria-label="Snow globe. Tap to shake." onKeyDown="{{ onGlobeKey }}" style="position:relative;width:84%;aspect-ratio:1;border-radius:50%;overflow:hidden;touch-action:pan-y;cursor:grab;background:radial-gradient(circle at 50% 38%,oklch(0.38 0.07 255),oklch(0.2 0.045 262) 72%);box-shadow:inset 0 0 0 2px oklch(1 0 0 / .2),inset -20px -26px 44px oklch(0 0 0 / .5),inset 14px 12px 32px oklch(0.8 0.06 250 / .25),0 34px 54px -22px oklch(0 0 0 / .85)">
+            <span aria-hidden="true" style="position:absolute;left:22%;top:20%;width:56%;aspect-ratio:1;border-radius:50%;background-color:oklch(0.95 0.02 80);background-image:url('assets/stickers/stk_cuddle.jpg');background-size:190%;background-position:50% 52%;box-shadow:0 0 44px oklch(0.95 0.03 80 / .4)"></span>
+            <span aria-hidden="true" style="position:absolute;left:-12%;right:-12%;bottom:-20%;height:46%;border-radius:50%;background:radial-gradient(ellipse at 50% 18%,oklch(0.99 0.005 250),oklch(0.84 0.03 250) 72%)"></span>
+            <canvas ref="{{ snowRef }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+            <span aria-hidden="true" style="position:absolute;inset:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 22%,oklch(1 0 0 / .55),oklch(1 0 0 / 0) 17%),radial-gradient(circle at 74% 80%,oklch(1 0 0 / .12),oklch(1 0 0 / 0) 30%)"></span>
+          </div>
+          <div aria-hidden="true" style="position:relative;z-index:1;width:64%;height:18px;margin-top:-12px;border-radius:50%;background:linear-gradient(90deg,oklch(0.55 0.09 70),oklch(0.88 0.09 88) 45%,oklch(0.6 0.1 72));box-shadow:0 3px 4px oklch(0 0 0 / .4)"></div>
+          <div style="position:relative;width:72%;height:76px;margin-top:-6px;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);background:linear-gradient(90deg,oklch(0.4 0.14 18),oklch(0.62 0.16 18) 45%,oklch(0.56 0.16 18) 60%,oklch(0.36 0.13 18));display:flex;align-items:center;justify-content:center">
+            <span style="padding:5px 14px;border-radius:6px;background:linear-gradient(180deg,oklch(0.92 0.07 88),oklch(0.74 0.1 75));color:oklch(0.3 0.05 60);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:inset 0 1px 0 oklch(1 0 0 / .6),inset 0 -2px 0 oklch(0 0 0 / .2)">Bubu + Dudu · 23</span>
+          </div>
+          <div aria-hidden="true" style="width:86%;height:22px;margin-top:-4px;border-radius:50%;background:radial-gradient(ellipse,oklch(0 0 0 / .55),oklch(0 0 0 / 0) 70%)"></div>
+        </div>
+        <p data-slip aria-live="polite" style="position:relative;z-index:2;margin:20px auto 0;max-width:340px;padding:14px 18px;border-radius:12px;background:linear-gradient(180deg,oklch(0.96 0.02 85),oklch(0.9 0.03 80));color:oklch(0.25 0.03 265);font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:21px;line-height:1.35;text-align:center;box-shadow:inset 0 1px 0 oklch(1 0 0 / .85),inset 0 -3px 0 oklch(0.8 0.04 75),0 10px 18px -8px oklch(0 0 0 / .7);text-wrap:pretty">{{ msg }}</p>
+      </div>
+    </section>
+
+    <section id="reasons" aria-label="23 reasons" style="display:flex;flex-direction:column;gap:36px;scroll-margin-top:40px">
+      <div data-reveal-group style="display:flex;flex-direction:column;gap:12px;max-width:46rem">
+        <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.05;text-shadow:0 3px 0 oklch(0.1 0.03 265);text-wrap:balance">23 months, 23 reasons.</h2>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:oklch(0.88 0.02 265)">Ikot mo yung gulong. Drag, swipe, or tap a card. Isang dahilan per buwan na kasama kita.</p>
+      </div>
+      <div ref="{{ stageRef }}" data-reveal tabIndex="0" aria-label="Reasons carousel. Use left and right arrow keys." onKeyDown="{{ onRingKey }}" style="position:relative;height:320px;perspective:1200px;overflow:hidden;touch-action:pan-y;cursor:grab;border-radius:24px;background:oklch(0.22 0.035 265);user-select:none;-webkit-user-select:none">
+        <div ref="{{ ringRef }}" style="position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform">
+          <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="23">
+            <div data-ci="{{ r.i }}" style="position:absolute;left:-70px;top:-100px;width:140px;height:200px;transform:{{ r.tf }};backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;background:oklch(0.97 0.012 80);color:oklch(0.2 0.03 265);overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 2px 0 oklch(1 0 0 / .9),inset 0 -4px 0 oklch(0.84 0.02 80),0 2px 0 oklch(0.7 0.02 80)">
+              <span style="height:28px;flex:none;background:{{ r.accent }};box-shadow:inset 0 1px 0 oklch(1 0 0 / .3),inset 0 -2px 0 oklch(0 0 0 / .18)"></span>
+              <span style="flex:1;display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',Georgia,serif;font-size:76px;line-height:1">{{ r.n }}</span>
+              <span style="padding-bottom:16px;text-align:center;font-size:20px;line-height:1;color:{{ r.accent }}">♥</span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between">
+        <div aria-live="polite" style="display:flex;flex-direction:column;gap:10px;flex:1 1 320px;min-width:0">
+          <span style="font-size:15px;color:oklch(0.78 0.03 265)">Reason {{ selNo }} of 23</span>
+          <p data-reason style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(28px,3.8vw,42px);line-height:1.15;max-width:40rem;text-wrap:pretty">{{ selText }}</p>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button onClick="{{ prev }}" aria-label="Previous reason" style="width:52px;height:52px;border-radius:50%;border:1px solid oklch(0.4 0.03 265);background:transparent;color:oklch(0.95 0.01 265);font:inherit;font-size:20px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .2s" style-hover="border-color:oklch(0.7 0.03 265)">←</button>
+          <button onClick="{{ next }}" aria-label="Next reason" style="width:52px;height:52px;border-radius:50%;border:0;background:oklch(0.55 0.13 250);color:oklch(0.99 0 0);font:inherit;font-size:20px;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 1px 0 oklch(1 0 0 / .3),inset 0 -3px 0 oklch(0 0 0 / .25)">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Gift" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,56px);align-items:center;padding:clamp(28px,5vw,64px);border-radius:24px;background:oklch(0.22 0.035 265)">
+      <div data-reveal-group style="display:flex;flex-direction:column;gap:16px">
+        <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.05;text-shadow:0 3px 0 oklch(0.1 0.03 265);text-wrap:balance">May regalo sa loob. Para sa'yo.</h2>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:oklch(0.88 0.02 265);text-wrap:pretty">Tap the box. Bawal silipin bago mag-29, pero alam ko namang di ka makapaghintay.</p>
+        <button onClick="{{ toggleGift }}" style="align-self:flex-start;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:linear-gradient(180deg,oklch(0.64 0.13 250),oklch(0.5 0.13 250));box-shadow:inset 0 1px 0 oklch(1 0 0 / .35),inset 0 -3px 0 oklch(0 0 0 / .28),0 8px 16px -6px oklch(0 0 0 / .7);text-shadow:0 1px 0 oklch(0 0 0 / .25);color:oklch(0.99 0 0);font:inherit;font-size:16px;font-weight:600;white-space:nowrap;cursor:pointer">{{ giftBtn }}</button>
+      </div>
+      <div data-reveal style="position:relative;height:470px;perspective:900px">
+        <div aria-hidden="true" style="position:absolute;left:50%;bottom:44px;width:240px;height:44px;margin-left:-120px;border-radius:50%;background:radial-gradient(ellipse,oklch(0 0 0 / .55),oklch(0 0 0 / 0) 70%)"></div>
+        <div ref="{{ cubeRef }}" onClick="{{ toggleGift }}" role="button" aria-label="{{ giftBtn }}" style="position:absolute;left:50%;bottom:92px;width:150px;height:150px;margin-left:-75px;transform-style:preserve-3d;cursor:pointer">
+          <div style="position:absolute;inset:0;transform:translateZ(75px);background:linear-gradient(90deg,transparent 43%,oklch(0.72 0.12 250) 43% 57%,transparent 57%),oklch(0.6 0.17 18);box-shadow:inset 0 0 0 2px oklch(0.48 0.15 18)"></div>
+          <div style="position:absolute;inset:0;transform:rotateY(180deg) translateZ(75px);background:linear-gradient(90deg,transparent 43%,oklch(0.66 0.12 250) 43% 57%,transparent 57%),oklch(0.55 0.16 18);box-shadow:inset 0 0 0 2px oklch(0.45 0.15 18)"></div>
+          <div style="position:absolute;inset:0;transform:rotateY(90deg) translateZ(75px);background:linear-gradient(90deg,transparent 43%,oklch(0.62 0.12 250) 43% 57%,transparent 57%),oklch(0.5 0.16 18);box-shadow:inset 0 0 0 2px oklch(0.42 0.14 18)"></div>
+          <div style="position:absolute;inset:0;transform:rotateY(-90deg) translateZ(75px);background:linear-gradient(90deg,transparent 43%,oklch(0.68 0.12 250) 43% 57%,transparent 57%),oklch(0.56 0.16 18);box-shadow:inset 0 0 0 2px oklch(0.45 0.15 18)"></div>
+          <div style="position:absolute;inset:0;transform:rotateX(-90deg) translateZ(75px);background:oklch(0.36 0.12 18)"></div>
+          <div style="position:absolute;inset:0;transform-style:preserve-3d;transform:{{ lidTf }};transition:transform .9s cubic-bezier(.2,.8,.2,1)">
+            <div style="position:absolute;left:-6px;top:-6px;width:162px;height:162px;transform:rotateX(90deg) translateZ(81px);opacity:{{ lidOp }};transition:opacity .4s {{ lidDelay }};background:linear-gradient(90deg,transparent 43%,oklch(0.74 0.12 250) 43% 57%,transparent 57%),linear-gradient(0deg,transparent 43%,oklch(0.74 0.12 250) 43% 57%,transparent 57%),oklch(0.66 0.17 18);box-shadow:inset 0 0 0 2px oklch(0.5 0.15 18)"></div>
+            <div style="position:absolute;left:-6px;top:-6px;width:162px;height:30px;transform:translateZ(81px);opacity:{{ lidOp }};transition:opacity .4s {{ lidDelay }};background:linear-gradient(90deg,transparent 43%,oklch(0.74 0.12 250) 43% 57%,transparent 57%),oklch(0.64 0.17 18);box-shadow:inset 0 -3px 0 oklch(0 0 0 / .2)"></div>
+            <div style="position:absolute;left:-6px;top:-6px;width:162px;height:30px;transform:rotateY(180deg) translateZ(81px);opacity:{{ lidOp }};transition:opacity .4s {{ lidDelay }};background:oklch(0.56 0.16 18)"></div>
+            <div style="position:absolute;left:-6px;top:-6px;width:162px;height:30px;transform:rotateY(90deg) translateZ(81px);opacity:{{ lidOp }};transition:opacity .4s {{ lidDelay }};background:linear-gradient(90deg,transparent 43%,oklch(0.64 0.12 250) 43% 57%,transparent 57%),oklch(0.54 0.16 18)"></div>
+            <div style="position:absolute;left:-6px;top:-6px;width:162px;height:30px;transform:rotateY(-90deg) translateZ(81px);opacity:{{ lidOp }};transition:opacity .4s {{ lidDelay }};background:linear-gradient(90deg,transparent 43%,oklch(0.68 0.12 250) 43% 57%,transparent 57%),oklch(0.58 0.16 18)"></div>
+            <div style="position:absolute;left:35px;top:-62px;width:80px;height:60px;display:flex;align-items:flex-end;justify-content:center;opacity:{{ lidOp }};transition:opacity .4s {{ lidDelay }};font-size:64px;line-height:.9;color:oklch(0.74 0.12 250);text-shadow:0 -1px 0 oklch(0.88 0.08 250),0 3px 0 oklch(0.5 0.12 250)">♥</div>
+            <div style="position:absolute;left:35px;top:-62px;width:80px;height:60px;transform:rotateY(90deg);display:flex;align-items:flex-end;justify-content:center;opacity:{{ lidOp }};transition:opacity .4s {{ lidDelay }};font-size:64px;line-height:.9;color:oklch(0.66 0.12 250);text-shadow:0 3px 0 oklch(0.48 0.12 250)">♥</div>
+          </div>
+        </div>
+        <div aria-live="polite" style="position:absolute;left:50%;bottom:150px;width:min(300px,88%);box-sizing:border-box;transform:{{ giftTf }};opacity:{{ giftOp }};pointer-events:{{ giftEvents }};transition:transform .75s cubic-bezier(.2,.9,.3,1.15) {{ giftDelay }},opacity .4s {{ giftDelay }};display:flex;flex-direction:column;gap:10px;padding:24px 22px;border-radius:20px;background:oklch(0.97 0.012 80);color:oklch(0.2 0.03 265);box-shadow:inset 0 2px 0 oklch(1 0 0 / .9),inset 0 -4px 0 oklch(0.84 0.02 80),0 2px 0 oklch(0.7 0.02 80),0 22px 40px -18px oklch(0 0 0 / .75)">
+          <span style="font-size:14px;color:oklch(0.45 0.03 265)">Your month 23 gift</span>
+          <span style="font-family:'Instrument Serif',Georgia,serif;font-size:30px;line-height:1.1;text-wrap:balance">Post-Christmas staycation, just us.</span>
+          <span style="font-size:15px;line-height:1.5;color:oklch(0.36 0.03 265);text-wrap:pretty">Looking forward na makasama ka this Christmas, tapos staycation tayo after, kasi 2 years na tayo. Sorry si Lulu sa mga pagkukulang niya recently. Babawi ako, promise. Salamat sa laging pag-unawa at pagmamahal.</span>
+          <span style="align-self:flex-start;margin-top:4px;padding:4px 12px;border:2px solid oklch(0.55 0.19 18);border-radius:8px;color:oklch(0.55 0.19 18);font-weight:600;font-size:14px;white-space:nowrap">Para sa 2 years natin ♥</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Family portrait" style="display:flex;flex-direction:column;align-items:center;gap:36px">
+      <div data-reveal-group style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:40rem">
+        <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.05;text-shadow:0 3px 0 oklch(0.1 0.03 265);text-wrap:balance">Ang ating little family.</h2>
+        <p style="margin:0;font-size:17px;line-height:1.55;color:oklch(0.88 0.02 265)">Good vibes only, kahit magulo. Tap the picture, kakaway sila.</p>
+      </div>
+      <div data-reveal style="width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center">
+        <div aria-hidden="true" style="width:46%;height:46px;margin-bottom:-6px;clip-path:polygon(50% 0,100% 100%,96% 100%,50% 8%,4% 100%,0 100%);background:oklch(0.62 0.06 60)"></div>
+        <div ref="{{ famRef }}" style="width:100%;transform-origin:50% -40px">
+          <button onClick="{{ famTap }}" aria-label="Family portrait: Patrick, Bubu, Dudu, the cubs, the puppy and Big Bear" style="display:block;width:100%;padding:14px;border:0;border-radius:18px;cursor:pointer;background:linear-gradient(180deg,oklch(0.72 0.08 65),oklch(0.56 0.08 55));box-shadow:inset 0 2px 0 oklch(1 0 0 / .35),inset 0 -4px 0 oklch(0 0 0 / .25),0 30px 50px -22px oklch(0 0 0 / .85)">
+            <span style="display:block;padding:10px;border-radius:8px;background:oklch(0.97 0.012 80);box-shadow:inset 0 2px 6px oklch(0 0 0 / .25)">
+              <span style="position:relative;display:block;aspect-ratio:1402/1122;border-radius:4px;overflow:hidden">
+                <img ref="{{ famImgRef }}" src="assets/img_family_23.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform">
+                <span ref="{{ famGlossRef }}" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,oklch(1 0 0 / 0) 35%,oklch(1 0 0 / .4) 48%,oklch(1 0 0 / 0) 60%);background-size:300% 100%;background-position:100% 0"></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section data-reveal-group aria-label="Letter" style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
+      <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,54px);line-height:1.05;text-shadow:0 3px 0 oklch(0.1 0.03 265);text-wrap:balance">Happy 23rd, Lala.</h2>
+      <p style="margin:0;max-width:36rem;font-family:'Instrument Serif',Georgia,serif;font-size:clamp(22px,2.6vw,28px);line-height:1.4;color:oklch(0.92 0.015 265);text-wrap:pretty">Dalawampu't tatlong buwan na. Ang dami na nating away-bati, late-night calls, at siopao na pinag-agawan. Pero every month, mas sigurado ako: ikaw pa rin.</p>
+      <p style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:22px;color:oklch(0.82 0.1 18)">— Bubu</p>
+    </section>
+
+    <footer aria-label="Countdown to two years" style="display:flex;flex-direction:column;align-items:center;gap:22px;padding:40px 0 8px;text-align:center">
+      <h2 style="margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.1;text-wrap:balance">{{ cdHead }}</h2>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
+        <sc-for list="{{ countdown }}" as="c" hint-placeholder-count="4">
+          <div data-reveal style="min-width:84px;padding:14px 10px;border-radius:16px;background:linear-gradient(180deg,oklch(0.27 0.035 265),oklch(0.2 0.035 265));box-shadow:inset 0 1px 0 oklch(1 0 0 / .12),inset 0 -3px 0 oklch(0 0 0 / .3),0 10px 20px -10px oklch(0 0 0 / .8);display:flex;flex-direction:column;gap:4px">
+            <span data-cdv style="font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;display:block;text-shadow:0 2px 0 oklch(0.1 0.03 265)">{{ c.v }}</span>
+            <span style="font-size:14px;color:oklch(0.75 0.03 265)">{{ c.u }}</span>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:0;font-size:16px;color:oklch(0.82 0.02 265)">December 29, 2026. Year two. Hintayin mo ako dun, ha? Labababsss.</p>
+    </footer>
+  </div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;snowAmount&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:120,&quot;min&quot;:40,&quot;max&quot;:260,&quot;step&quot;:10,&quot;tsType&quot;:&quot;number&quot;},&quot;autoSpin&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;orbit&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  rootRef = React.createRef(); gwrapRef = React.createRef(); globeRef = React.createRef(); domeRef = React.createRef();
+  snowRef = React.createRef(); stageRef = React.createRef(); ringRef = React.createRef(); cubeRef = React.createRef(); famRef = React.createRef(); famImgRef = React.createRef(); famGlossRef = React.createRef();
+  state = { msg: 0, sel: 0, opened: false, cd: null };
+  rm = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  N = 23; STEP = 360 / 23; R = 571; ang = 0; tgt = 0; cubeA = 25; lastI = 0; lastShake = 0;
+  msgs = [
+    'Month 23 na tayo. Ang bilis, pero ang sarap.',
+    'Pasko season na, pero ikaw pa rin regalo ko.',
+    'Snow globe tayo: kahit i-shake, babalik sa isa\u2019t isa.',
+    'Walang snow sa Pinas, pero may yakap ako. Mas okay yun.',
+    'Isang buwan na lang, two years na tayo, Lala.',
+    'Shake mo ulit. Hindi ako magsasawang sabihin: mahal kita.'
+  ];
+  reasonData = [
+    'Yung tawa mo pag ikaw lang nakaintindi ng joke mo.',
+    'Ikaw yung uwian at tahanan ko, kahit nasa labas tayo.',
+    'Kinukulit mo ako kahit pagod ka. Lalo pag pagod ka.',
+    'Lagi mo akong pinapadalhan ng comfort foods ko, kahit minsan wala akong ma-give back sa\u2019yo. Super sweet.',
+    'Hindi mo ako sinusukuan kahit ang kulit ko.',
+    'Ang lambot ng yakap mo, parang sofa. Amoy polvoron pa. Hihi.',
+    'Naaalala mo yung maliliit na bagay na sinabi ko.',
+    'Proud ka sa akin kahit hindi pa ako proud sa sarili ko.',
+    'Yung "ingat ka" mo, laging may kasamang "update mo ako ha."',
+    'Pinipili mo ako, araw-araw. Kahit sa gitna ng away.',
+    'Ikaw ang pinaka-cute na nagtatampo sa buong mundo.',
+    'Ikaw yung unang tumatawag after ng away natin, kahit kakababa mo lang. So cute. Hahaha.',
+    'Kasama kita lagi sa plano ko. Ikaw yung lagi kong nilo-look forward.',
+    'Ikaw yung peace ko after a long day.',
+    'Nakikinig ka, kahit nagra-rant lang ako ng walang sense.',
+    'Yung boses mo sa call bago matulog.',
+    'Yung sikmat mo kapag kausap mo ako, everyday.',
+    'Natutunan mo na yung mga times na hindi ako okay or not in the mood. At least improving si Lala. Hahaha.',
+    'Hindi ka nahihiyang maging corny para sa akin.',
+    'Ikaw yung "next time" ko na laging natutuloy.',
+    'Sa\u2019yo ko natutunan na okay lang maging clingy.',
+    '22 months later, kinikilig pa rin ako sa\u2019yo.',
+    'Kasi ikaw si Lala. Yun lang, sapat na.'
+  ];
+  orbData = [
+    ['stk_chef.jpg', 'Chef Bubu', 'cover', '50% 50%'],
+    ['stk_carry.jpg', 'Buhat mo ako', '115%', '50% 45%'],
+    ['stk_call.jpg', 'Kahit malayo', 'cover', '50% 50%'],
+    ['stk_cozy.jpg', 'Cozy us', '170%', '50% 58%'],
+    ['stk_fight.jpg', 'Away-bati', 'cover', '50% 100%'],
+    ['stk_road.jpg', 'Road trip', 'auto 100%', '50% 50%']
+  ];
+
+  componentDidMount() {
+    document.documentElement.lang = 'fil';
+    this.measure(); this.initSnow();
+    this._rs = () => { clearTimeout(this._rz); this._rz = setTimeout(() => this.measure(), 120); }; addEventListener('resize', this._rs);
+    this.bindGlobe(); this.bindRing();
+    this.tick = this.tick.bind(this); this.raf = requestAnimationFrame(this.tick);
+    this.t0 = setTimeout(() => this.impulse(3.6, 0), 500);
+    this.autoT = setInterval(() => { if (this.props.autoSpin === false || this.rm) return; if (Date.now() - this.lastI > 7000) this.tgt -= this.STEP; }, 3600);
+    this.clock(); this.clockT = setInterval(() => this.clock(), 1000);
+    this._dm = e => { const a = e.acceleration; if (!a) return; if (Math.abs(a.x || 0) + Math.abs(a.y || 0) + Math.abs(a.z || 0) > 24 && Date.now() - this.lastShake > 900) this.shake(); };
+    addEventListener('devicemotion', this._dm);
+    const root = this.rootRef.current;
+    root && root.addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b && !this.rm) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(.94)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' }); });
+    this.scanReveal(); this.animFam();
+  }
+  animFam() {
+    if (this.rm) return; const fr = this.famRef.current, im = this.famImgRef.current, gl = this.famGlossRef.current;
+    fr && fr.animate([{ transform: 'rotate(-1.2deg)' }, { transform: 'rotate(1.2deg)' }], { duration: 3200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    im && im.animate([{ transform: 'scale(1.02) translate(0,0)' }, { transform: 'scale(1.1) translate(-1.5%,1%)' }], { duration: 14000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    gl && gl.animate([{ backgroundPosition: '100% 0' }, { backgroundPosition: '100% 0', offset: .75 }, { backgroundPosition: '0% 0' }], { duration: 5200, iterations: Infinity, easing: 'ease-in-out' });
+  }
+  famTap = e => {
+    const b = e.currentTarget, r = b.getBoundingClientRect();
+    if (!this.rm) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.03,.97)' }, { transform: 'scale(.99,1.02)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'cubic-bezier(.2,.9,.3,1.4)' });
+    for (let k = 0; k < 5; k++) setTimeout(() => this.burst(r.left + r.width * (.12 + k * .19), r.top + r.height * .45, 7), k * 90);
+  };
+  componentDidUpdate(pp, ps) {
+    if (this.rm) return; const root = this.rootRef.current; if (!root) return;
+    if (ps.msg !== this.state.msg) { const s = root.querySelector('[data-slip]'); s && s.animate([{ opacity: 0, transform: 'translateY(10px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.3,1.2)' }); }
+    if (ps.sel !== this.state.sel) { const r = root.querySelector('[data-reason]'); r && r.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+    if (ps.cd && this.state.cd) { const els = root.querySelectorAll('[data-cdv]'); this.state.cd.forEach((v, i) => { if (v !== ps.cd[i] && els[i]) els[i].animate([{ transform: 'translateY(-40%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.2)' }); }); }
+    if ((pp.snowAmount ?? 120) !== (this.props.snowAmount ?? 120)) this.initSnow();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); clearInterval(this.autoT); clearInterval(this.clockT); clearTimeout(this.t0); removeEventListener('resize', this._rs); removeEventListener('devicemotion', this._dm); this.io && this.io.disconnect(); this._fx && this._fx.remove(); }
+
+  measure() {
+    const c = this.snowRef.current;
+    if (c) { const r = c.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); if (r.width) { c.width = r.width * d; c.height = r.height * d; if (this.parts && this.sw) this.parts.forEach(p => { p.x *= r.width / this.sw; p.y *= r.height / this.sh; }); this.sw = r.width; this.sh = r.height; this.sd = d; } }
+    const g = this.gwrapRef.current, dome = this.domeRef.current, gl = this.globeRef.current;
+    if (g && dome && gl) { this.oW = g.offsetWidth; this.oCy = gl.offsetTop + dome.offsetTop + dome.offsetHeight * .56; this.oRy = dome.offsetHeight * .13; }
+  }
+  initSnow() {
+    const n = this.props.snowAmount ?? 120, w = this.sw || 320, h = this.sh || 320;
+    this.parts = Array.from({ length: n }, () => ({ x: w * (.15 + Math.random() * .7), y: h * (.55 + Math.random() * .3), vx: 0, vy: 0, r: .8 + Math.random() * 2.2, ph: Math.random() * 6.28, rest: false }));
+  }
+  impulse(s, dir) { if (this.rm || !this.parts) return; this.parts.forEach(p => { p.rest = false; p.vx += (Math.random() - .5) * s * 1.6 + dir * s * .5; p.vy -= s * (.5 + Math.random() * 1.1); }); }
+  stepSnow(t) {
+    const c = this.snowRef.current; if (!c || !this.sw || !this.parts) return;
+    const x = c.getContext('2d'), w = this.sw, h = this.sh, cx = w / 2, cy = h / 2, R = w / 2;
+    x.setTransform(this.sd, 0, 0, this.sd, 0, 0); x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath();
+    for (const p of this.parts) {
+      if (!p.rest) {
+        p.vy += .02; p.vx *= .985; p.vy *= .985; const term = .45 + p.r * .12; if (p.vy > term) p.vy = term;
+        p.x += p.vx + (p.vy > 0 ? Math.sin(t * .0012 + p.ph) * .2 : 0); p.y += p.vy;
+        const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) || 1, lim = R - p.r - 3;
+        if (d > lim) { const nx = dx / d, ny = dy / d; p.x = cx + nx * lim; p.y = cy + ny * lim; const dot = p.vx * nx + p.vy * ny; if (dot > 0) { p.vx -= 1.6 * dot * nx; p.vy -= 1.6 * dot * ny; } }
+        const fl = h * .76 + ((p.x - cx) / R) ** 2 * h * .09;
+        if (p.y >= fl && p.vy >= 0) { p.y = fl - Math.random() * 2; p.rest = true; }
+      }
+      x.moveTo(p.x + p.r, p.y); x.arc(p.x, p.y, p.r, 0, 6.2832);
+    }
+    x.fill();
+  }
+  tick(t) {
+    this.stepSnow(t);
+    const root = this.rootRef.current;
+    if (root && this.oW) {
+      const els = root.querySelectorAll('[data-orb]'), n = els.length, still = this.rm || this.props.orbit === false, rx = this.oW / 2 - 26;
+      els.forEach((el, i) => {
+        const a = (still ? .5 : t * .00032) + i * 6.2832 / n, dep = Math.sin(a), s = .7 + .3 * (dep + 1) / 2;
+        el.style.transform = 'translate(' + (Math.cos(a) * rx).toFixed(1) + 'px,' + (this.oCy + dep * this.oRy).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+        el.style.zIndex = dep > 0 ? 3 : 1; el.style.opacity = dep > 0 ? 1 : .55;
+      });
+    }
+    const ring = this.ringRef.current;
+    if (ring) {
+      if (!this.rDrag) this.ang = this.rm ? this.tgt : this.ang + (this.tgt - this.ang) * .08;
+      ring.style.transform = 'translateZ(-' + this.R + 'px) rotateY(' + this.ang.toFixed(2) + 'deg)';
+      const idx = ((Math.round(-this.ang / this.STEP) % this.N) + this.N) % this.N;
+      if (idx !== this.state.sel) this.setState({ sel: idx });
+    }
+    const cube = this.cubeRef.current;
+    if (cube) { if (!this.rm) this.cubeA += this.state.opened ? .12 : .35; cube.style.transform = 'rotateX(-22deg) rotateY(' + this.cubeA.toFixed(2) + 'deg)'; }
+    this.raf = requestAnimationFrame(this.tick);
+  }
+
+  shake = () => {
+    this.lastShake = Date.now(); this.impulse(4.2, Math.random() - .5);
+    const g = this.globeRef.current;
+    if (g && !this.rm) g.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-16px)' }, { transform: 'translateX(14px)' }, { transform: 'translateX(-9px)' }, { transform: 'translateX(5px)' }, { transform: 'translateX(0)' }], { duration: 480, easing: 'ease-out' });
+    this.setState(s => ({ msg: (s.msg + 1) % this.msgs.length }));
+  };
+  bindGlobe() {
+    const d = this.domeRef.current, g = this.globeRef.current; if (!d || !g) return;
+    let down = false, x0 = 0, lx = 0, moved = 0, cur = 0;
+    d.addEventListener('pointerdown', e => { down = true; x0 = lx = e.clientX; moved = 0; d.setPointerCapture(e.pointerId); d.style.cursor = 'grabbing'; });
+    d.addEventListener('pointermove', e => {
+      if (!down) return; const dx = e.clientX - x0, mv = e.clientX - lx; lx = e.clientX; moved = Math.max(moved, Math.abs(dx));
+      if (this.rm) return;
+      cur = Math.max(-36, Math.min(36, dx * .35)); g.style.translate = cur + 'px 0';
+      if (Math.abs(mv) > 4) this.impulse(Math.min(2.2, Math.abs(mv) * .05), Math.sign(mv));
+    });
+    const up = () => {
+      if (!down) return; down = false; d.style.cursor = '';
+      if (cur && !this.rm) { g.animate([{ translate: cur + 'px 0' }, { translate: (-cur * .3) + 'px 0' }, { translate: '0px 0' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' }); }
+      g.style.translate = ''; cur = 0;
+      if (moved < 6) this.shake(); else if (moved > 40) { this.lastShake = Date.now(); this.setState(s => ({ msg: (s.msg + 1) % this.msgs.length })); }
+    };
+    d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+  }
+  goTo(i) { const want = -i * this.STEP, d = (((want - this.tgt) % 360) + 540) % 360 - 180; this.tgt += d; this.lastI = Date.now(); }
+  stepRing(dir) { this.tgt = Math.round(this.tgt / this.STEP) * this.STEP - dir * this.STEP; this.lastI = Date.now(); }
+  bindRing() {
+    const s = this.stageRef.current; if (!s) return;
+    let down = false, x0 = 0, a0 = 0, lx = 0, v = 0, moved = 0, ct = null;
+    s.addEventListener('pointerdown', e => { down = true; this.rDrag = true; x0 = lx = e.clientX; a0 = this.ang; v = 0; moved = 0; ct = e.target.closest('[data-ci]'); this.lastI = Date.now(); s.setPointerCapture(e.pointerId); s.style.cursor = 'grabbing'; });
+    s.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx)); v = e.clientX - lx; lx = e.clientX; this.ang = a0 + dx * .22; this.tgt = this.ang; });
+    const up = () => {
+      if (!down) return; down = false; this.rDrag = false; s.style.cursor = ''; this.lastI = Date.now();
+      if (moved < 6 && ct) this.goTo(+ct.dataset.ci); else this.tgt = Math.round((this.ang + v * 1.6) / this.STEP) * this.STEP;
+    };
+    s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
+  }
+
+  fxLayer() { if (!this._fx) { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden'; document.body.appendChild(d); this._fx = d; } return this._fx; }
+  burst(x, y, n, cols) {
+    if (this.rm) return; const L = this.fxLayer(); cols = cols || ['#7aa7e8', '#e8707e', '#f3d6a0', '#ffffff'];
+    for (let k = 0; k < n; k++) {
+      const s = document.createElement('span'); s.textContent = '\u2665';
+      s.style.cssText = 'position:absolute;left:' + x + 'px;top:' + y + 'px;line-height:1;font-size:' + (12 + Math.random() * 14) + 'px;color:' + cols[k % cols.length];
+      L.appendChild(s);
+      const a = Math.random() * 6.28, sp = 120 * (.4 + Math.random() * .8), dx = Math.cos(a) * sp, dy = Math.sin(a) * sp - 60;
+      s.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 1 }, { transform: 'translate(calc(-50% + ' + dx + 'px),calc(-50% + ' + dy + 'px)) scale(1)', opacity: 1, offset: .45 }, { transform: 'translate(calc(-50% + ' + dx * 1.3 + 'px),calc(-50% + ' + (dy + 160) + 'px)) scale(.8)', opacity: 0 }], { duration: 1100 * (.7 + Math.random() * .6), easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => s.remove();
+    }
+  }
+  scanReveal() {
+    const root = this.rootRef.current; if (!root || this.rm || typeof IntersectionObserver === 'undefined') return;
+    const els = [...root.querySelectorAll('[data-reveal]')]; root.querySelectorAll('[data-reveal-group]').forEach(g => els.push(...g.children));
+    this.io = new IntersectionObserver(es => { let b = 0; es.forEach(e => { if (!e.isIntersecting) return; this.io.unobserve(e.target); const el = e.target; el._h && el._h.cancel(); el.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: b++ * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }); }); }, { threshold: .1 });
+    els.forEach(el => { el._h = el.animate([{ opacity: 0 }], { duration: 1, fill: 'forwards' }); this.io.observe(el); });
+  }
+  clock() {
+    const now = new Date(), t = new Date(2026, 11, 29), s = Math.floor((t - now) / 1000);
+    this.setState({ cd: s > 0 ? [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60] : null });
+  }
+  toggleGift = () => {
+    const o = !this.state.opened; this.setState({ opened: o });
+    if (o) setTimeout(() => { const c = this.cubeRef.current; if (!c) return; const r = c.getBoundingClientRect(); this.burst(r.left + r.width / 2, r.top, 24); }, 350);
+  };
+
+  renderVals() {
+    const o = this.state.opened, sel = this.state.sel;
+    return {
+      rootRef: this.rootRef, gwrapRef: this.gwrapRef, globeRef: this.globeRef, domeRef: this.domeRef, snowRef: this.snowRef, stageRef: this.stageRef, ringRef: this.ringRef, cubeRef: this.cubeRef, famRef: this.famRef, famImgRef: this.famImgRef, famGlossRef: this.famGlossRef, famTap: this.famTap,
+      msg: this.msgs[this.state.msg], shake: this.shake,
+      onGlobeKey: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.shake(); } },
+      orbiters: this.orbData.map(([f, cap, size, pos]) => ({ src: 'assets/stickers/' + f, cap, size, pos, onTap: e => { const r = e.currentTarget.getBoundingClientRect(); this.burst(r.left + r.width / 2, r.top + r.height / 2, 12, ['#e8707e', '#7aa7e8', '#f7a8b8']); } })),
+      reasons: this.reasonData.map((_, i) => ({ i, n: i + 1, tf: 'rotateY(' + (i * this.STEP).toFixed(3) + 'deg) translateZ(' + this.R + 'px)', accent: i % 2 ? 'oklch(0.58 0.17 18)' : 'oklch(0.55 0.13 250)' })),
+      selNo: sel + 1, selText: this.reasonData[sel],
+      prev: () => this.stepRing(-1), next: () => this.stepRing(1),
+      onRingKey: e => { if (e.key === 'ArrowRight') { e.preventDefault(); this.stepRing(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); this.stepRing(-1); } },
+      toggleGift: this.toggleGift, giftBtn: o ? 'Isara ulit' : 'Buksan mo na',
+      lidTf: o ? 'translate3d(0,-200px,30px) rotateX(-40deg) rotateZ(18deg)' : 'none', lidOp: o ? 0 : 1, lidDelay: o ? '.35s' : '0s',
+      giftTf: o ? 'translate(-50%,-10px) scale(1)' : 'translate(-50%,45%) scale(.4)', giftOp: o ? 1 : 0, giftEvents: o ? 'auto' : 'none', giftDelay: o ? '.25s' : '0s',
+      cdHead: this.state.cd ? 'Next month, two years.' : 'Two years na tayo, Lala.',
+      countdown: (this.state.cd || [0, 0, 0, 0]).map((v, i) => ({ v: String(v).padStart(2, '0'), u: ['Days', 'Hours', 'Mins', 'Secs'][i] }))
+    };
+  }
+}
+</script>
+</body>
+</html>
